@@ -72,3 +72,29 @@ toms(c::Base.Dates.Millisecond) in Base.Dates at dates/periods.jl:452
 toms(c::Base.Dates.Microsecond) in Base.Dates at dates/periods.jl:451
 toms(c::Base.Dates.Nanosecond) in Base.Dates at dates/periods.jl:450
 ```
+
+## Issues
+
+`eps` should be defined for types rather than instances.  Something like this:
+
+```
+eps(t::AbstractTime) = eps(typeof(t))
+eps(::Type{Date}) = Day(1)
+..
+```
+
+Compare temporal and numeric types below.
+
+```
+julia> methods(eps)
+# 9 methods for generic function "eps":
+eps(t::Base.Dates.Time) in Base.Dates at dates/types.jl:331
+eps(dt::Date) in Base.Dates at dates/types.jl:330
+eps(dt::DateTime) in Base.Dates at dates/types.jl:329
+eps() in Base at float.jl:715
+eps(x::AbstractFloat) in Base at float.jl:711
+eps(::Type{Float16}) in Base at float.jl:712
+eps(::Type{Float32}) in Base at float.jl:713
+eps(::Type{Float64}) in Base at float.jl:714
+eps(::Type{BigFloat}) in Base.MPFR at mpfr.jl:854
+```
