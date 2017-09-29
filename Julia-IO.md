@@ -1,5 +1,30 @@
 # Julia IO
 
+## IO Hierarchy
+
+```
+# IO
+# +- AbstractIOBuffer{T<:AbstractArray{UInt8,1}} (not exported)
+# +- AbstractPipe (not exported)
+# .  +- Pipe
+# .  +- Process (not exported)
+# .  +- ProcessChain (not exported)
+# +- Base64DecodePipe
+# +- Base64EncodePipe
+# +- BufferStream
+# +- DevNullStream (not exported)
+# +- Filesystem.File
+# +- LibuvStream (not exported)
+# .  +- PipeEndpoint (not exported)
+# .  +- TCPSocket
+# .  +- TTY (not exported)
+# .  +- UDPSocket
+# +- IOBuffer = Base.AbstractIOBuffer{Array{UInt8,1}}
+# +- IOStream
+```
+
+## Statuses
+
 ```
 const StatusUninit      = 0 # handle is allocated, but not initialized
 const StatusInit        = 1 # handle is valid, but not connected/active
