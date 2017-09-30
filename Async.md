@@ -66,3 +66,26 @@ libsystem_kernel.dylib`kevent:
     0x7fff94d9dd96 <+10>: jae    0x7fff94d9dda0            ; <+20>
 Target 0: (run-tests) stopped.
 ``` 
+
+### Main thread
+
+```
+(lldb) bt
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 13.1
+  * frame #0: 0x00007fff94d9dd8c libsystem_kernel.dylib`kevent
+    frame #1: 0x00000001005728eb libuv.1.dylib`uv__io_poll(loop=0x00007fff5fbff1b8, timeout=-1) at kqueue.c:215
+    frame #2: 0x000000010055429f libuv.1.dylib`uv_run(loop=0x00007fff5fbff1b8, mode=UV_RUN_DEFAULT) at core.c:368
+    frame #3: 0x000000010000b3bb run-tests`run_test_embed at test-embed.c:130
+    frame #4: 0x0000000100004414 run-tests`run_test_part(test="embed", part="embed") at runner.c:355
+    frame #5: 0x0000000100002b3a run-tests`main(argc=3, argv=0x00000001007001e0) at run-tests.c:59
+```
+
+We are inside the `uv_run` of the external loop and notifying a different fd from the one that the thread is waiting on.
+
+### Embed thread
+
+```
+* thread #2, stop reason = breakpoint 13.1
+  * frame #0: 0x00007fff94d9dd8c libsystem_kernel.dylib`kevent
+    frame #1: 0x000000010000b575 run-tests`embed_thread_runner(arg=0x0000000000000000) at test-embed.c:80
+```
