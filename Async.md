@@ -106,3 +106,24 @@ We are inside the `uv_run` of the external loop and notifying a different fd fro
     frame #8: 0x0000000100004414 run-tests`run_test_part(test="embed", part="embed") at runner.c:355
     frame #9: 0x0000000100002b3a run-tests`main(argc=3, argv=0x00000001007001e0) at run-tests.c:59
 ```
+
+The other thread is waiting on the semaphore
+
+```
+(lldb) thread list
+Process 4928 stopped
+* thread #1: tid = 0x113773, 0x00007fff94d9dd8c libsystem_kernel.dylib`kevent, queue = 'com.apple.main-thread', stop reason = breakpoint 13.1
+  thread #2: tid = 0x11378f, 0x00007fff94d95386 libsystem_kernel.dylib`semaphore_wait_trap + 10
+```
+
+```
+(lldb) up
+frame #2: 0x000000010000b5bd run-tests`embed_thread_runner(arg=0x0000000000000000) at test-embed.c:89
+   86  	#endif
+   87  	    } while (r == -1 && errno == EINTR);
+   88  	    uv_async_send(&embed_async);
+-> 89  	    uv_sem_wait(&embed_sem);
+   90  	  }
+   91  	}
+   92
+```
