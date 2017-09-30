@@ -44,3 +44,25 @@ static void embed_cb(uv_async_t* async) {
   uv_sem_post(&embed_sem);
 }
 ```
+
+## How is a event generated got the backend_fd?
+
+Let's run the embed test code with a breakpoint in kevent.  The first break occurs in both threads:
+
+```
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 13.1
+    frame #0: 0x00007fff94d9dd8c libsystem_kernel.dylib`kevent
+libsystem_kernel.dylib`kevent:
+->  0x7fff94d9dd8c <+0>:  movl   $0x200016b, %eax          ; imm = 0x200016B
+    0x7fff94d9dd91 <+5>:  movq   %rcx, %r10
+    0x7fff94d9dd94 <+8>:  syscall
+    0x7fff94d9dd96 <+10>: jae    0x7fff94d9dda0            ; <+20>
+  thread #2, stop reason = breakpoint 13.1
+    frame #0: 0x00007fff94d9dd8c libsystem_kernel.dylib`kevent
+libsystem_kernel.dylib`kevent:
+->  0x7fff94d9dd8c <+0>:  movl   $0x200016b, %eax          ; imm = 0x200016B
+    0x7fff94d9dd91 <+5>:  movq   %rcx, %r10
+    0x7fff94d9dd94 <+8>:  syscall
+    0x7fff94d9dd96 <+10>: jae    0x7fff94d9dda0            ; <+20>
+Target 0: (run-tests) stopped.
+``` 
