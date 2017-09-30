@@ -34,3 +34,12 @@ Once an event is received, the embed thread wakes up the external loop by making
     uv_async_send(&embed_async);
     uv_sem_wait(&embed_sem);
 ```
+
+Before raising the semaphore, the `embed_async` task [processes events](https://github.com/libuv/libuv/blob/9991bb7c62462e3a42aa981883f0e6e404e616d9/test/test-embed.c#L94) on the default loop:
+
+```c
+static void embed_cb(uv_async_t* async) {
+  uv_run(uv_default_loop(), UV_RUN_ONCE);
+  uv_sem_post(&embed_sem);
+}
+```
