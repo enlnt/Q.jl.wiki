@@ -89,3 +89,20 @@ We are inside the `uv_run` of the external loop and notifying a different fd fro
   * frame #0: 0x00007fff94d9dd8c libsystem_kernel.dylib`kevent
     frame #1: 0x000000010000b575 run-tests`embed_thread_runner(arg=0x0000000000000000) at test-embed.c:80
 ```
+
+### The second kevent
+
+```
+(lldb) bt
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 13.1
+    frame #0: 0x00007fff94d9dd8c libsystem_kernel.dylib`kevent
+  * frame #1: 0x00000001005728eb libuv.1.dylib`uv__io_poll(loop=0x00000001005777e0, timeout=0) at kqueue.c:215
+    frame #2: 0x000000010055429f libuv.1.dylib`uv_run(loop=0x00000001005777e0, mode=UV_RUN_ONCE) at core.c:368
+    frame #3: 0x000000010000b47e run-tests`embed_cb(async=0x000000010009c708) at test-embed.c:95
+    frame #4: 0x0000000100553bc2 libuv.1.dylib`uv__async_io(loop=0x00007fff5fbff1b8, w=0x00007fff5fbff428, events=1) at async.c:118
+    frame #5: 0x00000001005730fc libuv.1.dylib`uv__io_poll(loop=0x00007fff5fbff1b8, timeout=-1) at kqueue.c:344
+    frame #6: 0x000000010055429f libuv.1.dylib`uv_run(loop=0x00007fff5fbff1b8, mode=UV_RUN_DEFAULT) at core.c:368
+    frame #7: 0x000000010000b3bb run-tests`run_test_embed at test-embed.c:130
+    frame #8: 0x0000000100004414 run-tests`run_test_part(test="embed", part="embed") at runner.c:355
+    frame #9: 0x0000000100002b3a run-tests`main(argc=3, argv=0x00000001007001e0) at run-tests.c:59
+```
