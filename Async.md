@@ -15,3 +15,15 @@ The program sets up its components and then [enters the external loop](https://g
 ```c
   uv_run(&external, UV_RUN_DEFAULT);
 ```
+
+At the same time, the embed thread [obtains](https://github.com/libuv/libuv/blob/9991bb7c62462e3a42aa981883f0e6e404e616d9/test/test-embed.c#L72) the backend fd of the default loop
+
+```c
+    fd = uv_backend_fd(uv_default_loop());
+```
+
+and goes to sleep [waiting](https://github.com/libuv/libuv/blob/9991bb7c62462e3a42aa981883f0e6e404e616d9/test/test-embed.c#L84) for events to appear on fd:
+
+```c
+    r = epoll_wait(fd, &ev, 1, timeout);
+```
