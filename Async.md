@@ -27,3 +27,10 @@ and goes to sleep [waiting](https://github.com/libuv/libuv/blob/9991bb7c62462e3a
 ```c
     r = epoll_wait(fd, &ev, 1, timeout);
 ```
+
+Once an event is received, the embed thread wakes up the external loop by making an async call to `embed_async` and waits for [embed_cb](https://github.com/libuv/libuv/blob/9991bb7c62462e3a42aa981883f0e6e404e616d9/test/test-embed.c#L94) to raise the `embed_sem` semaphore.
+
+```c
+    uv_async_send(&embed_async);
+    uv_sem_wait(&embed_sem);
+```
