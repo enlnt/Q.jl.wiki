@@ -127,3 +127,17 @@ frame #2: 0x000000010000b5bd run-tests`embed_thread_runner(arg=0x000000000000000
    91  	}
    92
 ```
+
+# Debug
+
+## Listing handles in Julia
+
+```
+julia> ccall(:uv_print_all_handles, Void, (Ptr{Void}, Ptr{Void}), Base.eventloop(), ccall(:Q_stderr, Ptr{Void}, ()))
+[--I] signal   0x1053b0830
+[-AI] async    0x1053b05d8
+[RA-] async    0x1052ff390
+[R--] tty      0x11050b880
+[R--] tty      0x100200360
+[RA-] tty      0x100205350
+```
