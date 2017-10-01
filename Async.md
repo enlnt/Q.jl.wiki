@@ -164,7 +164,7 @@ Where `sync_add` is often a no-op and `enq_work` is the same as `schedule`.
 
 ### The `schedule` method.
 
-The `schedule` method is defined as follows:
+The `schedule` method is [defined](https://github.com/JuliaLang/julia/blob/7f14cd6ea74bc872839a654dbe8eb26a7d8595ff/base/event.jl#L100) as follows:
 
 ```julia
 function enq_work(t::Task)
