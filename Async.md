@@ -147,3 +147,34 @@ The format is [flags] handle-type handle-address. For flags:
 * R is printed for a handle that is referenced
 * A is printed for a handle that is active
 * I is printed for a handle that is internal
+
+## What is @async
+
+The `@async expr` macro expands into 
+
+```julia
+    thunk = ()->expr
+    t = Task(thunk)
+    sync_add(t)
+    enq_work(t)
+    t
+```
+
+Where `sync_add` is often a no-op and `enq_work` is the same as `schedule`.
+
+### The `schedule` method.
+
+The `schedule` method is defined as follows:
+
+```julia
+function enq_work(t::Task)
+    t.state == :runnable || error("schedule: Task not runnable")
+    ccall(:uv_stop, Void, (Ptr{Void},), eventloop())
+    push!(Workqueue, t)
+    t.state = :queued
+    return t
+end
+
+schedule(t::Task) = enq_work(t)
+```
+In other words, it calls [uv_stop](http://studylog.readthedocs.io/en/latest/loop.html#c.uv_stop) on the default loop, pushed the given task on the Workqueue and changes its state from :runnable to :queued.
