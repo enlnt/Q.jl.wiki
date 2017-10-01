@@ -141,3 +141,9 @@ julia> ccall(:uv_print_all_handles, Void, (Ptr{Void}, Ptr{Void}), Base.eventloop
 [R--] tty      0x100200360
 [RA-] tty      0x100205350
 ```
+
+The format is [flags] handle-type handle-address. For flags:
+
+* R is printed for a handle that is referenced
+* A is printed for a handle that is active
+* I is printed for a handle that is internal
