@@ -14,4 +14,18 @@ julia> Base.julia_cmd()
 `/Applications/Julia-0.6.app/Contents/Resources/julia/bin/julia -Ccore2 -J/Applications/Julia-0.6.app/Contents/Resources/julia/lib/julia/sys.dylib --compile=yes --depwarn=yes`
 julia> using PyCall
 INFO: Recompiling stale cache file /Users/a/.julia/lib/v0.6/PyCall.ji for module PyCall.
+
+julia> PyCall.symbols_present
+false
+```
+
+So apparently they are ignoring the issue.
+
+## Separate precompilation cache?
+
+This can be done by overwriting
+
+```julia
+julia> Base.LOAD_CACHE_PATH[1]
+"/Users/a/.julia/lib/v0.6"
 ```
